@@ -1,0 +1,18 @@
+aside > small a { color: #a4eadb }
+.formats { display: flex; padding: 4px; background: #e2ebf5; border-radius: 10px }
+.formats a { padding: 6px 12px }
+.formats a:hover { background: white; color: #17659c }
+section { overflow-x: auto }
+.record { max-width: 760px }
+.record th { width: 35% }
+.record td { overflow-wrap: anywhere; white-space: normal }
+td a { text-decoration: underline; text-underline-offset: 3px }
+@media (max-width: 800px) {
+  aside { position: static; width: auto; padding: 12px }
+  aside .brand { margin: 0 }
+  aside nav { display: flex; flex-wrap: wrap }
+  aside nav a { padding: 6px 10px }
+  aside small { display: none }
+  main { margin: 0; padding: 20px 12px }
+  h1 { font-size: 24px }
+}

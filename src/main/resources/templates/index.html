@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="utf-8">
+  <title>ИДО · Учебный процесс</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" th:href="@{/admin.css}">
+  <script defer th:src="@{/admin.js}"></script>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="#home">
+      <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+        <path d="M3 15L20 6L37 15L20 24Z M9 19V28Q20 36 31 28V19 M37 15V28"/>
+      </svg>ИДО
+    </a>
+    <nav id="nav" aria-label="Разделы"></nav>
+    <nav aria-label="Веб-сервис"><a href="/api/programs?format=html">REST API ↗</a></nav>
+    <small>Институт дополнительного образования</small>
+  </aside>
+  <main id="main">
+    <h1>Образовательные программы</h1>
+    <section>
+      <table>
+        <thead><tr><th>Название</th><th>Часы</th><th>Стоимость, ₽</th></tr></thead>
+        <tbody>
+          <tr th:each="program : ${programs}">
+            <td th:text="${program.title}"></td>
+            <td th:text="${program.hours}"></td>
+            <td th:text="${program.price}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+    <noscript>Для редактирования данных включите JavaScript.</noscript>
+  </main>
+  <dialog id="modal"><form id="edit"></form></dialog>
+  <div role="status" id="notice"></div>
+  <div hidden id="snapshot" th:text="${snapshot}"></div>
+</body>
+</html>
